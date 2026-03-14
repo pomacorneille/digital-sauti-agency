@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Digital Sauti Academy</title>
+  <meta name="description" content="Plateforme de formation en ligne - Graphisme, Marketing Digital, Dév Web">
+  <style>
+    /* === Reset simple === */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:Inter, system-ui, "Helvetica Neue", Arial; line-height:1.45; color:#111; background:#f7f9fb;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* === Container === */
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+
+    /* === Header === */
+    header{background:#0b5cff;color:#fff;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:46px;height:46px;border-radius:8px;background:#fff;color:#0b5cff;display:flex;
+      align-items:center;justify-content:center;font-weight:700;font-size:18px;
+      box-shadow:0 4px 14px rgba(11,92,255,0.15)
+    }
+    nav{margin-left:auto}
+    .navlinks{display:flex;gap:16px;align-items:center}
+    .btn-primary{background:#fff;color:#0b5cff;padding:8px 14px;border-radius:8px;font-weight:600}
+    .btn-ghost{color:#fff;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.12)}
+
+    /* === Hero === */
+    .hero{display:flex;gap:28px;align-items:center;padding:36px 0}
+    .hero-left{flex:1}
+    .hero h1{font-size:28px;margin-bottom:10px}
+    .hero p{color:#243;opacity:.85;margin-bottom:16px}
+    .cta{display:flex;gap:12px}
+
+    /* === Features === */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+    .card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(12,34,56,0.06)}
+    .card h3{margin-bottom:8px;font-size:16px}
+
+    /* === Courses grid === */
+    .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+    .course{
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid rgba(10,20,40,0.04);
+      padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:10px;
+      transition:transform .18s ease, box-shadow .18s ease;cursor:pointer;
+    }
+    .course:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(12,34,56,0.08)}
+    .course img{height:120px;border-radius:8px;object-fit:cover}
+    .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#555}
+
+    /* === Footer === */
+    footer{margin-top:30px;padding:18px 0;color:#666;font-size:14px;text-align:center}
+
+    /* === Modal === */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(3,7,18,0.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
+    .modal{width:100%;max-width:920px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 40px 90px rgba(2,8,23,0.5)}
+    .modal-body{display:flex;gap:18px;padding:18px}
+    .modal-left{flex:1}
+    .modal-right{width:320px;padding:8px;border-left:1px dashed rgba(10,10,10,0.04)}
+    .close-btn{background:#eee;border-radius:8px;padding:6px 10px;cursor:pointer}
+
+    /* === Quiz === */
+    .quiz .question{margin-bottom:10px;font-weight:600}
+    .choices{display:flex;flex-direction:column;gap:8px}
+    .choice{padding:10px;border-radius:8px;border:1px solid rgba(10,10,10,0.06);cursor:pointer}
+    .choice.selected{background:#eef6ff;border-color:#0b5cff}
+
+    /* === Responsive === */
+    @media (max-width:900px){
+      .features{grid-template-columns:repeat(2,1fr)}
+      .courses{grid-template-columns:repeat(2,1fr)}
+      .hero{flex-direction:column;align-items:flex-start}
+      nav{display:none}
+    }
+    @media (max-width:520px){
+      .features{grid-template-columns:1fr}
+      .courses{grid-template-columns:1fr}
+      .modal-body{flex-direction:column}
+      .modal-right{width:100%;border-left:none;border-top:1px dashed rgba(10,10,10,0.04)}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center">
+      <div class="brand">
+        <div class="logo">DSA</div>
+        <div>
+          <div style="font-weight:700">Digital Sauti Academy</div>
+          <div style="font-size:12px;opacity:.9">Formations accessibles – Graphisme • Web • Marketing</div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="navlinks">
+          <a class="btn-ghost" href="file:///C:/Users/Corneille/Documents/DIGITAL%20SAUTI-ACADEMY.html#courses">Cours</a>
+          <a class="btn-ghost" href="file:///C:/Users/Corneille/Documents/DIGITAL%20SAUTI-ACADEMY.html#about">À propos</a>
+          <a class="btn-primary" href="file:///C:/Users/Corneille/Documents/DIGITAL%20SAUTI-ACADEMY.html#inscription">S'inscrire</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <h1 id="hero-title">Apprends les compétences digitales demandées — commence aujourd'hui</h1>
+        <p>Des cours pratiques en graphisme, marketing digital, création de contenu, développement web et IA. Formations courtes, projets réels, certificats.</p>
+        <div class="cta">
+          <a class="btn-primary" href="file:///C:/Users/Corneille/Documents/DIGITAL%20SAUTI-ACADEMY.html#courses" role="button">Voir les cours</a>
+          <a class="btn-ghost" href="file:///C:/Users/Corneille/Documents/DIGITAL%20SAUTI-ACADEMY.html#about" role="button">Comment ça marche</a>
+        </div>
+      </div>
+      <div style="width:380px">
+        <div class="card" style="padding:18px">
+          <h3>Inscris-toi maintenant</h3>
+          <p style="font-size:14px;color:#444;margin-bottom:10px">Essai gratuit 7 jours → pack basique 5$ / mois</p>
+          <form id="signup" aria-label="Formulaire d&#39;inscription">
+            <input type="text" id="name" placeholder="Ton nom" required="" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc;margin-bottom:8px">
+            <input type="email" id="email" placeholder="Email" required="" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc;margin-bottom:8px">
+            <button type="submit" class="btn-primary" style="width:100%">S'inscrire</button>
+            <div id="signup-msg" style="margin-top:10px;font-size:13px;color:green;display:none"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title" style="margin:14px 0 8px">Pourquoi Digital Sauti Academy ?</h2>
+      <div class="features" role="list">
+        <div class="card" role="listitem">
+          <h3>Formations pratiques</h3>
+          <p>Contenu orienté “mettre en pratique demain”, pas seulement théorie.</p>
+        </div>
+        <div class="card" role="listitem">
+          <h3>Certificat</h3>
+          <p>Certificat numérique pour chaque parcours achevé.</p>
+        </div>
+        <div class="card" role="listitem">
+          <h3>Assistance &amp; communauté</h3>
+          <p>Forum &amp; groupe WhatsApp pour échanger et trouver des opportunités.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses" aria-labelledby="courses-title">
+      <h2 id="courses-title" style="margin:6px 0 12px">Nos cours populaires</h2>
+      <div class="courses" id="courses-grid">
+        <!-- Les cartes de cours seront insérées par JS -->
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© <strong>Digital Sauti Academy</strong> — 2025</div>
+        <div style="font-size:13px;color:#777">Contact : contact@digitalsauti.ac</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal Course -->
+  <div class="modal-backdrop" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid rgba(10,10,10,0.04)">
+        <div>
+          <strong id="modal-title">Titre du cours</strong><br>
+          <small id="modal-sub">Durée • Niveau</small>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="close-btn" id="enroll-btn">S'inscrire</button>
+          <button class="close-btn" id="close-modal">Fermer</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-left">
+          <!-- Vidéo (YouTube embed placeholder) -->
+          <div id="video-wrap" style="background:#000;height:320px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff">
+            <span id="video-placeholder">Vidéo de présentation</span>
+          </div>
+
+          <!-- Description -->
+          <div style="margin-top:12px">
+            <h4>Description du cours</h4>
+            <p id="modal-desc" style="color:#333;opacity:.95"></p>
+          </div>
+
+          <!-- Quiz simple -->
+          <div style="margin-top:16px" id="quiz-section" hidden="">
+            <h4>Quiz d'introduction</h4>
+            <div class="quiz">
+              <div class="question" id="quiz-question">Question ?</div>
+              <div class="choices" id="quiz-choices"></div>
+              <div style="margin-top:10px"><button id="submit-quiz" class="btn-primary" style="padding:8px 12px">Valider</button> <span id="quiz-result" style="margin-left:10px;font-weight:600"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="modal-right">
+          <div style="font-size:14px;margin-bottom:8px">
+            <strong>Programme</strong>
+          </div>
+          <ul id="modal-syllabus" style="list-style:none;padding-left:0;color:#444;font-size:14px"></ul>
+
+          <div style="margin-top:14px">
+            <strong>Prix</strong>
+            <div id="modal-price" style="font-size:16px;font-weight:700;margin-top:6px">5 $ / mois</div>
+          </div>
+
+          <div style="margin-top:14px">
+            <strong>Durée</strong>
+            <div id="modal-duration" style="margin-top:6px;color:#444">4 semaines</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* === Données de démonstration des cours === */
+    const COURSES = [
+      {
+        id: 'gph101',
+        title: 'Graphisme pour débutants (Canva & Photoshop)',
+        img: 'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1c6b8b7f8a3b3f3b9d0f2d1a5d8b0f3a',
+        level: 'Débutant',
+        duration: '4 semaines',
+        price: '5 $ / mois',
+        desc: 'Apprends à créer des visuels professionnels : posts, flyers, logos. Exercices pratiques.',
+        syllabus: ['Intro & outils','Création de posts','Design de logo','Projet final'],
+        video: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+        quiz: {
+          question: 'Quel logiciel est idéal pour des mises en page rapides et templates ?',
+          choices: ['Photoshop', 'Canva', 'Notepad', 'Excel'],
+          answerIndex: 1
+        }
+      },
+      {
+        id: 'mkt201',
+        title: 'Marketing digital & réseaux sociaux',
+        img: 'https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b9a1c1d2a3b3c4d5e6f7a8b9c0d1e2f',
+        level: 'Intermédiaire',
+        duration: '6 semaines',
+        price: '8 $ / mois',
+        desc: 'Stratégies de contenu, publicité Facebook/Instagram, analytics et growth hacks.',
+        syllabus: ['Stratégie','Création de contenu','Publicité','Mesure'],
+        video: 'https://www.youtube.com/embed/oHg5SJYRHA0',
+        quiz: {
+          question: 'Quelle métrique mesure l’engagement sur un post ?',
+          choices: ['CTR', 'Engagement rate', 'CPU', 'Ping'],
+          answerIndex: 1
+        }
+      },
+      {
+        id: 'web101',
+        title: 'Développement web front-end (HTML / CSS)',
+        img: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e',
+        level: 'Débutant',
+        duration: '5 semaines',
+        price: '7 $ / mois',
+        desc: 'Bases du web : HTML, CSS, responsive design. Crée ton premier site portfolio.',
+        syllabus: ['HTML','CSS','Responsive','Projet'],
+        video: 'https://www.youtube.com/embed/3fumBcKC6RE',
+        quiz: {
+          question: 'Quelle balise HTML sert à créer un lien ?',
+          choices: ['<img>', '<a>', '<div>', '<link>'],
+          answerIndex: 1
+        }
+      }
+    ];
+
+    /* === Génération des cartes de cours === */
+    const grid = document.getElementById('courses-grid');
+    COURSES.forEach(course => {
+      const el = document.createElement('article');
+      el.className = 'course';
+      el.setAttribute('tabindex','0');
+      el.innerHTML = `
+        <img src="${course.img}" alt="${course.title}">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-size:16px">${course.title}</strong>
+          <div style="font-size:13px;color:#777">${course.level}</div>
+        </div>
+        <div style="color:#666;font-size:14px">${course.desc}</div>
+        <div class="meta">
+          <div>${course.duration}</div>
+          <div style="font-weight:700">${course.price}</div>
+        </div>
+      `;
+      el.addEventListener('click', ()=> openCourse(course.id));
+      el.addEventListener('keypress', (e)=> { if(e.key==='Enter') openCourse(course.id) });
+      grid.appendChild(el);
+    });
+
+    /* === Modal logic === */
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSub = document.getElementById('modal-sub');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalSyllabus = document.getElementById('modal-syllabus');
+    const modalPrice = document.getElementById('modal-price');
+    const modalDuration = document.getElementById('modal-duration');
+    const videoWrap = document.getElementById('video-wrap');
+    const quizSection = document.getElementById('quiz-section');
+    const quizQuestion = document.getElementById('quiz-question');
+    const quizChoices = document.getElementById('quiz-choices');
+    const submitQuizBtn = document.getElementById('submit-quiz');
+    const quizResult = document.getElementById('quiz-result');
+
+    let currentCourse = null;
+    function openCourse(id){
+      const course = COURSES.find(c=>c.id===id);
+      if(!course) return;
+      currentCourse = course;
+      modalTitle.textContent = course.title;
+      modalSub.textContent = ${course.duration} • ${course.level};
+      modalDesc.textContent = course.desc;
+      modalSyllabus.innerHTML = course.syllabus.map(s=><li style="margin-bottom:8px">• ${s}</li>).join('');
+      modalPrice.textContent = course.price;
+      modalDuration.textContent = course.duration;
+
+      // Insert video embed
+      videoWrap.innerHTML = <iframe width="100%" height="320" src="${course.video}" title="${course.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>;
+
+      // Setup quiz
+      if(course.quiz){
+        quizSection.hidden = false;
+        quizQuestion.textContent = course.quiz.question;
+        quizChoices.innerHTML = '';
+        course.quiz.choices.forEach((c,i)=>{
+          const d = document.createElement('div');
+          d.className = 'choice';
+          d.setAttribute('data-index', i);
+          d.tabIndex = 0;
+          d.textContent = c;
+          d.addEventListener('click', ()=> selectChoice(d));
+          d.addEventListener('keypress', (e)=> { if(e.key==='Enter') selectChoice(d) });
+          quizChoices.appendChild(d);
+        });
+        quizResult.textContent = '';
+      } else {
+        quizSection.hidden = true;
+      }
+
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    document.getElementById('close-modal').addEventListener('click', ()=> {
+      closeModal();
+    });
+
+    document.getElementById('enroll-btn').addEventListener('click', ()=> {
+      if(!currentCourse) return;
+      alert('Inscription simulée pour : ' + currentCourse.title + '\nTu peux intégrer la procédure de paiement ici.');
+    });
+
+    function closeModal(){
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+      // cleanup video to stop playback
+      videoWrap.innerHTML = '<span id="video-placeholder">Vidéo de présentation</span>';
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('modal').addEventListener('click', (e)=>{
+      if(e.target === document.getElementById('modal')) closeModal();
+    });
+
+    /* === Quiz interactions === */
+    function selectChoice(el){
+      Array.from(quizChoices.children).forEach(c=>c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    submitQuizBtn.addEventListener('click', ()=>{
+      const sel = quizChoices.querySelector('.choice.selected');
+      if(!sel){ quizResult.textContent = 'Sélectionne une réponse'; quizResult.style.color='crimson'; return; }
+      const idx = Number(sel.dataset.index);
+      if(idx === currentCourse.quiz.answerIndex){
+        quizResult.textContent = 'Bonne réponse 🎉';
+        quizResult.style.color='green';
+      } else {
+        quizResult.textContent = 'Mauvaise réponse — réessaie';
+        quizResult.style.color='crimson';
+      }
+    });
+
+    /* === Signup form (simulé) === */
+    document.getElementById('signup').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){ showSignupMsg('Remplis tous les champs', 'crimson'); return; }
+      // Simuler enregistrement local (dans la vraie vie => envoi backend)
+      console.log('NOUVELLE INSCRIPTION', {name, email, date: new Date().toISOString()});
+      showSignupMsg("Merci ! Vérifie ton email pour confirmer. (Simulation)", 'green');
+      e.target.reset();
+    });
+
+    function showSignupMsg(text,color){
+      const el = document.getElementById('signup-msg');
+      el.style.display = 'block';
+      el.style.color = color;
+      el.textContent = text;
+      setTimeout(()=> el.style.display = 'none', 7000);
+    }
+
+    /* === Accessibility improvements (fermer modal avec échappement) === */
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape') {
+        if(modal.getAttribute('aria-hidden') === 'false') closeModal();
+      }
+    });
+  </script>
+
+</body></html>
